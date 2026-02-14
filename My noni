@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Libro para Noni 💛</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0f0f0f;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .book {
+      width: 95%;
+      max-width: 1000px;
+      height: 550px;
+      background: #1c1c1c;
+      border-radius: 22px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.9);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .page {
+      width: 100%;
+      height: 90%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: black;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .page img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+
+    .controls {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 14px;
+      background: #ffd27d;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    button:hover {
+      background: #ffbf4d;
+      transform: scale(1.05);
+    }
+
+    button:disabled {
+      background: #666;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .page-number {
+      color: white;
+      font-size: 14px;
+      margin-top: 6px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="book">
+    <div class="page">
+      <img id="imgPage" src="" alt="Página">
+    </div>
+
+    <div class="controls">
+      <button id="prevBtn">⬅ Anterior</button>
+      <button id="nextBtn">Siguiente ➡</button>
+    </div>
+
+    <div class="page-number" id="pageNumber"></div>
+  </div>
+
+  <script>
+    const pages = [
+      "https://drive.google.com/uc?export=view&id=1uXI0MwPAUe2nd6aGDzgvQTrTlFi3ofhj",
+      "https://drive.google.com/uc?export=view&id=1uqQd9IRL7gMNyu-GQpgrerOnnMQCGrpK",
+      "https://drive.google.com/uc?export=view&id=1uLlUWkj3VLY-8Lx2gSMPq8ovp7Se4evj",
+      "https://drive.google.com/uc?export=view&id=1ua0HRgKRZj0jkoW1VgmaSaLSIKT9FiUQ",
+      "https://drive.google.com/uc?export=view&id=1ulF2ol5xmCuG_eKv1l2qByi3nq21cg0J",
+      "https://drive.google.com/uc?export=view&id=1umYjferJKOq3sospvScvJEeBIKvPA_-n",
+      "https://drive.google.com/uc?export=view&id=1uonX0Pp6HzEj49nce589JKYvzGevFeZN",
+      "https://drive.google.com/uc?export=view&id=1vAJZkS7B7t0LaK_xqz-9q0Beo4NkUDDe",
+      "https://drive.google.com/uc?export=view&id=1vB_QyTmSo4Aw-Jq6yoNyY90BzowEbPfh",
+      "https://drive.google.com/uc?export=view&id=1vCDccxfiwgPIy6SFitQnKH3uswQ7jtXq",
+      "https://drive.google.com/uc?export=view&id=1vKfyhoBYUfIKAb8Afn1hTD04q_Nf8oSe",
+      "https://drive.google.com/uc?export=view&id=1vLe4Kzl5k-bZJcGVWHHI0ke568Lz8s1W",
+      "https://drive.google.com/uc?export=view&id=1vCsRcLykyITS6TZ4nGMGUhnbV0Nu6TnO"
+    ];
+
+    let current = 0;
+
+    const imgPage = document.getElementById("imgPage");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const pageNumber = document.getElementById("pageNumber");
+
+    function updatePage() {
+      imgPage.style.opacity = 0;
+
+      setTimeout(() => {
+        imgPage.src = pages[current];
+        pageNumber.textContent = `Página ${current + 1} / ${pages.length}`;
+        imgPage.style.opacity = 1;
+
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === pages.length - 1;
+      }, 200);
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (current > 0) {
+        current--;
+        updatePage();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current < pages.length - 1) {
+        current++;
+        updatePage();
+      }
+    });
+
+    // Deslizar en celular
+    let startX = 0;
+
+    document.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+    });
+
+    document.addEventListener("touchend", (e) => {
+      let endX = e.changedTouches[0].clientX;
+
+      if (startX - endX > 50) {
+        if (current < pages.length - 1) {
+          current++;
+          updatePage();
+        }
+      } else if (endX - startX > 50) {
+        if (current > 0) {
+          current--;
+          updatePage();
+        }
+      }
+    });
+
+    updatePage();
+  </script>
+
+</body>
+</html>
